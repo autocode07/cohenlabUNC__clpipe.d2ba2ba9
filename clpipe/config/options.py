@@ -15,25 +15,6 @@ DEFAULT_WORKING_DIRECTORY = "SET WORKING DIRECTORY"
 class ClpipeData:
     """Parent class for any structured clpipe data."""
 
-    def dump(self, outpath):
-        #Generate schema from given dataclasses
-        config_schema = marshmallow_dataclass.class_schema(self.__class__)
-        config_dict = config_schema().dump(self)
-
-        suffix = Path(outpath).suffix
-
-        with open(outpath, 'w') as fp:
-            json.dump(config_dict, fp, indent="\t")
-
-        # .json --> .yaml necessary to get the .yaml to format correctly
-        if(suffix) == '.yaml':
-            os.rename(outpath, "temp_yaml_to_json")
-            with open("temp_yaml_to_json", 'r') as json_in:
-                conf = json.load(json_in)
-            with open(outpath, 'w') as yaml_out:
-                yaml.dump(conf, yaml_out, sort_keys=False)
-            os.remove("temp_yaml_to_json")
-
     def to_dict(self):
         #Generate schema from given dataclasses
         config_schema = marshmallow_dataclass.class_schema(self.__class__)
